@@ -1,0 +1,155 @@
+{
+  "rows": 10000,
+  "columns": [
+    "UDI",
+    "Product ID",
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Machine failure",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "features": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "target": "Machine failure",
+  "target_counts": {
+    "0": 9661,
+    "1": 339
+  },
+  "missing_values": {
+    "UDI": 0,
+    "Product ID": 0,
+    "Type": 0,
+    "Air temperature [K]": 0,
+    "Process temperature [K]": 0,
+    "Rotational speed [rpm]": 0,
+    "Torque [Nm]": 0,
+    "Tool wear [min]": 0,
+    "Machine failure": 0,
+    "TWF": 0,
+    "HDF": 0,
+    "PWF": 0,
+    "OSF": 0,
+    "RNF": 0
+  },
+  "duplicate_rows": 0,
+  "train_rows": 8000,
+  "test_rows": 2000,
+  "train_class_counts": {
+    "0": 7729,
+    "1": 271
+  },
+  "test_class_counts": {
+    "0": 1932,
+    "1": 68
+  },
+  "models": {
+    "Logistic Regression": {
+      "cross_validation_scores": [
+        0.7778,
+        0.8704,
+        0.7963,
+        0.8704,
+        0.7091
+      ],
+      "cross_validation_mean": 0.8048,
+      "best_cv_recall": 0.8048,
+      "best_parameters": {
+        "C": 1
+      },
+      "test": {
+        "accuracy": 0.8245,
+        "precision": 0.1418,
+        "recall": 0.8235,
+        "f1": 0.2419,
+        "confusion_matrix": [
+          [
+            1593,
+            339
+          ],
+          [
+            12,
+            56
+          ]
+        ]
+      }
+    },
+    "Decision Tree": {
+      "cross_validation_scores": [
+        0.5,
+        0.6296,
+        0.6296,
+        0.6481,
+        0.5818
+      ],
+      "cross_validation_mean": 0.5978,
+      "best_cv_recall": 0.7935,
+      "best_parameters": {
+        "max_depth": 8,
+        "min_samples_leaf": 5
+      },
+      "test": {
+        "accuracy": 0.955,
+        "precision": 0.4191,
+        "recall": 0.8382,
+        "f1": 0.5588,
+        "confusion_matrix": [
+          [
+            1853,
+            79
+          ],
+          [
+            11,
+            57
+          ]
+        ]
+      }
+    },
+    "Random Forest": {
+      "cross_validation_scores": [
+        0.6667,
+        0.6481,
+        0.6481,
+        0.7037,
+        0.6545
+      ],
+      "cross_validation_mean": 0.6642,
+      "best_cv_recall": 0.8118,
+      "best_parameters": {
+        "max_depth": null,
+        "min_samples_leaf": 3
+      },
+      "test": {
+        "accuracy": 0.966,
+        "precision": 0.5,
+        "recall": 0.8088,
+        "f1": 0.618,
+        "confusion_matrix": [
+          [
+            1877,
+            55
+          ],
+          [
+            13,
+            55
+          ]
+        ]
+      }
+    }
+  },
+  "selected_model": "Random Forest",
+  "selection_score": "Highest tuned 5-fold failure-class recall"
+}
